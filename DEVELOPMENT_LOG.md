@@ -11,6 +11,7 @@
 - Added a reusable database pool in `backend/config/db.js` and a database health route in `backend/server.js`.
 - Verified that direct Node startup connects to MySQL and `/api/test` responds successfully on port 3000.
 - Verified `/api/health` reports that the shared MySQL pool is healthy.
+- Added the initial Departments REST CRUD module with route/controller separation, search support, validation, and parameterized SQL.
 
 ## Existing implementation
 

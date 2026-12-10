@@ -7,12 +7,14 @@ require('dotenv').config({
 
 const express = require('express');
 const { testConnection } = require('./config/db');
+const departmentRoutes = require('./routes/departments');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Middleware to read JSON data
 app.use(express.json());
+app.use('/api/departments', departmentRoutes);
 
 // Welcome route
 app.get('/', (req, res) => {
