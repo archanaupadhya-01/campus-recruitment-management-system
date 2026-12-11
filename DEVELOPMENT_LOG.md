@@ -12,6 +12,9 @@
 - Verified that direct Node startup connects to MySQL and `/api/test` responds successfully on port 3000.
 - Verified `/api/health` reports that the shared MySQL pool is healthy.
 - Added the initial Departments REST CRUD module with route/controller separation, search support, validation, and parameterized SQL.
+- Verified the Departments CRUD endpoints against MySQL and added four repeatable controller tests.
+- Added student-only registration with transactional account/profile creation, bcrypt password hashing, JWT login/logout cookies, CSRF and exact-origin protections, and role authorization middleware.
+- Added authentication configuration documentation and verified the auth flow against MySQL; no schema migration was needed.
 
 ## Existing implementation
 
@@ -21,6 +24,8 @@
 - `database/schema.sql` defines the initial relational design and was verified with 10 tables in MySQL.
 - Backend `config`, `controllers`, `middleware`, and `routes` directories exist, but are empty.
 - `backend/server.js` loads `.env` from `backend/.env` and tests the MySQL pool before listening.
+- `backend/routes/auth.js` exposes CSRF bootstrap, student registration, login, logout, and authenticated current-user routes.
+- JWTs are kept in short-lived HttpOnly cookies; `JWT_SECRET` is required, while `APP_ORIGIN` defaults to localhost in development and must be HTTPS in production.
 
 ## Schema assumptions
 
@@ -32,5 +37,6 @@
 ## Pending
 
 - Confirm the institution's CGPA scale before adding its upper bound to validation.
-- Implement API modules, validation, authentication, and frontend integration.
-- Add meaningful module tests and user-facing project documentation.
+- Implement remaining profile, placement-drive, opening, eligibility, and application APIs with validation and authorization.
+- Build frontend integration; existing frontend files remain empty.
+- Confirm the institution's CGPA scale before adding its upper bound to validation.
