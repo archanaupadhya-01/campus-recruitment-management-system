@@ -12,6 +12,7 @@ const { testConnection } = require('./config/db');
 const { getAuthConfig } = require('./config/auth');
 const authRoutes = require('./routes/auth');
 const departmentRoutes = require('./routes/departments');
+const studentRoutes = require('./routes/students');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -36,6 +37,7 @@ app.use(express.json());
 app.use(cookieParser());
 app.use('/api/auth', authRoutes);
 app.use('/api/departments', departmentRoutes);
+app.use('/api/students', studentRoutes);
 
 // Welcome route
 app.get('/', (req, res) => {

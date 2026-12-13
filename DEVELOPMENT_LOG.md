@@ -15,6 +15,8 @@
 - Verified the Departments CRUD endpoints against MySQL and added four repeatable controller tests.
 - Added student-only registration with transactional account/profile creation, bcrypt password hashing, JWT login/logout cookies, CSRF and exact-origin protections, and role authorization middleware.
 - Added authentication configuration documentation and verified the auth flow against MySQL; no schema migration was needed.
+- Added authenticated student self-profile GET/PATCH routes, field allowlisting, and 0.00-10.00 CGPA validation.
+- Verified student profile reads, updates, CSRF/role restrictions, and CGPA rejection against MySQL; added focused controller tests.
 
 ## Existing implementation
 
@@ -22,21 +24,20 @@
 - Express 5.3.0 listed in `backend/package.json`.
 - Frontend files exist under `Frontend/`, but are empty.
 - `database/schema.sql` defines the initial relational design and was verified with 10 tables in MySQL.
-- Backend `config`, `controllers`, `middleware`, and `routes` directories exist, but are empty.
+- Backend modules are organized under `config`, `controllers`, `middleware`, and `routes`.
 - `backend/server.js` loads `.env` from `backend/.env` and tests the MySQL pool before listening.
 - `backend/routes/auth.js` exposes CSRF bootstrap, student registration, login, logout, and authenticated current-user routes.
+- `backend/routes/students.js` exposes authenticated student-owned profile read and partial-update routes.
 - JWTs are kept in short-lived HttpOnly cookies; `JWT_SECRET` is required, while `APP_ORIGIN` defaults to localhost in development and must be HTTPS in production.
 
 ## Schema assumptions
 
 - One company login account is linked to each company profile in this MVP.
 - One drive can contain multiple job openings; each opening can have one eligibility record.
-- CGPA values and minimums must use the same institutional scale. Its upper limit is not yet known.
+- Student CGPA uses the confirmed 0-10 scale; placement eligibility thresholds must use the same scale.
 - An eligibility record with no eligible-department rows has no department restriction.
 
 ## Pending
 
-- Confirm the institution's CGPA scale before adding its upper bound to validation.
-- Implement remaining profile, placement-drive, opening, eligibility, and application APIs with validation and authorization.
+- Implement company profiles, placement-drive, job-opening, eligibility, and application APIs with validation and authorization.
 - Build frontend integration; existing frontend files remain empty.
-- Confirm the institution's CGPA scale before adding its upper bound to validation.

@@ -28,6 +28,24 @@ Set `APP_ORIGIN` to the exact browser origin that will call the API. It defaults
 
 In browser `fetch` calls, use `credentials: 'include'` and send the CSRF value in `X-CSRF-Token` for POST, PUT, PATCH, and DELETE requests.
 
+### Student profile API
+
+The authenticated student can read their own profile with `GET /api/students/me` and partially update it with `PATCH /api/students/me`. Profile updates require the trusted `Origin` and CSRF header. No user ID is accepted, and only the profile owner can access the route.
+
+The patch body accepts `firstName`, `lastName`, `studentNumber`, `phone`, `departmentId`, `degreeProgram`, `graduationYear`, and `cgpa`. Optional fields can be cleared with `null`; blank optional text is also stored as `null`. CGPA must be between 0.00 and 10.00 with at most two decimal places. Unknown fields (including account roles) are rejected.
+
+Example:
+
+```json
+{
+  "studentNumber": "STU-2027-001",
+  "departmentId": 2,
+  "degreeProgram": "Computer Science",
+  "graduationYear": 2027,
+  "cgpa": 9.25
+}
+```
+
 ### Backend tests
 
 From the `backend` directory, run:
