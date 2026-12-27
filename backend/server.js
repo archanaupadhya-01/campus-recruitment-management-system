@@ -23,7 +23,6 @@ app.use(cors({
         if (!origin) {
             return callback(null, false);
         }
-
         return callback(null, origin === getAuthConfig().appOrigin);
     },
     credentials: true,
@@ -38,11 +37,6 @@ app.use(cookieParser());
 app.use('/api/auth', authRoutes);
 app.use('/api/departments', departmentRoutes);
 app.use('/api/students', studentRoutes);
-
-// Welcome route
-app.get('/', (req, res) => {
-    res.send('Campus Recruitment Management System');
-});
 
 // Test API
 app.get('/api/test', (req, res) => {
@@ -67,6 +61,8 @@ app.get('/api/health', async (req, res) => {
         });
     }
 });
+
+app.use(express.static(path.join(__dirname, '..', 'Frontend')));
 
 async function startServer() {
     try {

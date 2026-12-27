@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Campus Connect | Recruitment Portal</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="Campus Connect home">
+            <span class="brand-mark" aria-hidden="true">C</span>
+            <span>Campus<span class="brand-light">Connect</span></span>
+        </a>
+        <span class="header-caption">STUDENT CAREER PORTAL</span>
+    </header>
+
+    <main class="page-shell">
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+            <h1 id="page-title">Make your next move <span>count.</span></h1>
+            <p class="intro-copy">
+                Keep your student profile ready and take the next step toward
+                opportunities built for you.
+            </p>
+            <div class="trust-note">
+                <span class="trust-icon" aria-hidden="true">✓</span>
+                Your account is private and protected
+            </div>
+        </section>
+
+        <section class="portal-card" aria-label="Student account">
+            <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+
+            <section id="auth-view" class="auth-view" aria-labelledby="auth-title">
+                <div class="card-heading">
+                    <p class="eyebrow">STUDENT PORTAL</p>
+                    <h2 id="auth-title">Welcome back</h2>
+                    <p id="auth-description">Sign in to manage your profile.</p>
+                </div>
+
+                <div class="auth-tabs" role="tablist" aria-label="Account action">
+                    <button id="login-tab" class="auth-tab is-active" type="button"
+                        role="tab" aria-selected="true" aria-controls="login-panel">
+                        Sign in
+                    </button>
+                    <button id="register-tab" class="auth-tab" type="button"
+                        role="tab" aria-selected="false" aria-controls="register-panel">
+                        Create account
+                    </button>
+                </div>
+
+                <form id="login-panel" class="form-panel" aria-labelledby="login-tab">
+                    <label class="field">
+                        <span>Email address</span>
+                        <input id="login-email" name="email" type="email" autocomplete="email"
+                            maxlength="254" placeholder="you@university.edu" required>
+                    </label>
+                    <label class="field">
+                        <span>Password</span>
+                        <input name="password" type="password" autocomplete="current-password"
+                            minlength="12" maxlength="72" placeholder="At least 12 characters" required>
+                    </label>
+                    <button class="primary-button" type="submit">
+                        Sign in <span aria-hidden="true">→</span>
+                    </button>
+                    <p class="form-note">Your sign-in token stays in a secure, HttpOnly cookie.</p>
+                </form>
+
+                <form id="register-panel" class="form-panel" aria-labelledby="register-tab" hidden>
+                    <div class="field-row">
+                        <label class="field">
+                            <span>First name</span>
+                            <input name="first_name" type="text" autocomplete="given-name"
+                                maxlength="100" placeholder="First name" required>
+                        </label>
+                        <label class="field">
+                            <span>Last name</span>
+                            <input name="last_name" type="text" autocomplete="family-name"
+                                maxlength="100" placeholder="Last name" required>
+                        </label>
+                    </div>
+                    <label class="field">
+                        <span>University email</span>
+                        <input name="email" type="email" autocomplete="email"
+                            maxlength="254" placeholder="you@university.edu" required>
+                    </label>
+                    <label class="field">
+                        <span>Create password</span>
+                        <input name="password" type="password" autocomplete="new-password"
+                            minlength="12" maxlength="72" placeholder="At least 12 characters" required>
+                        <small>Use at least 12 characters.</small>
+                    </label>
+                    <button class="primary-button" type="submit">
+                        Create student account <span aria-hidden="true">→</span>
+                    </button>
+                    <p class="form-note">Registration is currently available to students only.</p>
+                </form>
+            </section>
+
+            <section id="profile-view" class="profile-view" aria-labelledby="profile-title" hidden>
+                <div class="profile-heading">
+                    <div>
+                        <p class="eyebrow">YOUR STUDENT PROFILE</p>
+                        <h2 id="profile-title">Your details</h2>
+                        <p id="profile-email" class="profile-email"></p>
+                    </div>
+                    <button id="logout-button" class="text-button" type="button">Sign out</button>
+                </div>
+
+                <form id="profile-form" class="form-panel">
+                    <div class="field-row">
+                        <label class="field">
+                            <span>First name</span>
+                            <input name="firstName" type="text" autocomplete="given-name"
+                                maxlength="100" required>
+                        </label>
+                        <label class="field">
+                            <span>Last name</span>
+                            <input name="lastName" type="text" autocomplete="family-name"
+                                maxlength="100" required>
+                        </label>
+                    </div>
+                    <label class="field">
+                        <span>Student number <em>Optional</em></span>
+                        <input name="studentNumber" type="text" maxlength="50"
+                            placeholder="Your student ID">
+                    </label>
+                    <label class="field">
+                        <span>Phone <em>Optional</em></span>
+                        <input name="phone" type="tel" autocomplete="tel" maxlength="30"
+                            placeholder="+1 555 0100">
+                    </label>
+                    <div class="field-row">
+                        <label class="field">
+                            <span>Department ID <em>Optional</em></span>
+                            <input name="departmentId" type="number" min="1" max="65535"
+                                step="1" inputmode="numeric" placeholder="e.g. 2">
+                        </label>
+                        <label class="field">
+                            <span>Graduation year <em>Optional</em></span>
+                            <input name="graduationYear" type="number" min="1900" max="65535"
+                                step="1" inputmode="numeric" placeholder="e.g. 2027">
+                        </label>
+                    </div>
+                    <label class="field">
+                        <span>Degree program <em>Optional</em></span>
+                        <input name="degreeProgram" type="text" maxlength="150"
+                            placeholder="e.g. Computer Science">
+                    </label>
+                    <label class="field">
+                        <span>CGPA <em>0.00–10.00</em></span>
+                        <input name="cgpa" type="number" min="0" max="10" step="0.01"
+                            inputmode="decimal" placeholder="e.g. 8.75">
+                    </label>
+                    <button class="primary-button" type="submit">
+                        Save profile <span aria-hidden="true">→</span>
+                    </button>
+                    <p class="form-note">Only your own student profile can be viewed or changed.</p>
+                </form>
+            </section>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span>Campus Recruitment Management System</span>
+        <span>Built for your next opportunity</span>
+    </footer>
+</body>
+</html>

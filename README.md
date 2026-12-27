@@ -28,6 +28,16 @@ Set `APP_ORIGIN` to the exact browser origin that will call the API. It defaults
 
 In browser `fetch` calls, use `credentials: 'include'` and send the CSRF value in `X-CSRF-Token` for POST, PUT, PATCH, and DELETE requests.
 
+### Local web app
+
+The Express server serves the frontend from the same origin as the API. After setting the local backend environment, start it from the `backend` directory:
+
+```powershell
+npm start
+```
+
+Open `http://localhost:3000` in a browser. Create a student account, sign in, and update the profile from the page. Serving the frontend and API from one origin keeps the HttpOnly authentication cookie same-origin and avoids extra CORS configuration.
+
 ### Student profile API
 
 The authenticated student can read their own profile with `GET /api/students/me` and partially update it with `PATCH /api/students/me`. Profile updates require the trusted `Origin` and CSRF header. No user ID is accepted, and only the profile owner can access the route.

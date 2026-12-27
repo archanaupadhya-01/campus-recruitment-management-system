@@ -17,12 +17,14 @@
 - Added authentication configuration documentation and verified the auth flow against MySQL; no schema migration was needed.
 - Added authenticated student self-profile GET/PATCH routes, field allowlisting, and 0.00-10.00 CGPA validation.
 - Verified student profile reads, updates, CSRF/role restrictions, and CGPA rejection against MySQL; added focused controller tests.
+- Built a same-origin student registration/login and profile frontend with secure cookie/CSRF API integration and responsive styling.
+- Verified the browser flow from account creation through profile save and logout; removed the temporary test account.
 
 ## Existing implementation
 
-- Express server in `backend/server.js` with `/` and `/api/test` routes.
+- Express server in `backend/server.js` serving the frontend at `/` and exposing `/api/test`.
 - Express 5.3.0 listed in `backend/package.json`.
-- Frontend files exist under `Frontend/`, but are empty.
+- `Frontend/` contains the student auth and profile interface, served from the Express app's same origin.
 - `database/schema.sql` defines the initial relational design and was verified with 10 tables in MySQL.
 - Backend modules are organized under `config`, `controllers`, `middleware`, and `routes`.
 - `backend/server.js` loads `.env` from `backend/.env` and tests the MySQL pool before listening.
@@ -40,4 +42,3 @@
 ## Pending
 
 - Implement company profiles, placement-drive, job-opening, eligibility, and application APIs with validation and authorization.
-- Build frontend integration; existing frontend files remain empty.
