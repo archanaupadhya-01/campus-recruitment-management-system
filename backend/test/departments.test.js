@@ -109,3 +109,21 @@ test('reports duplicate department names as a conflict', async () => {
         assert.equal(response.payload.message, 'Department name already exists');
     });
 });
+
+test('does not expose database error details in department API responses', async () => {
+    const originalConsoleError = console.error;
+    console.error = () => {};
+    try {
+        await withMockedExecute(async () => {
+            throw new Error('private connection string and password');
+        }, async () => {
+            const response = await invoke(departmentController.getDepartments);
+            assert.equal(response.statusCode, 500);
+            assert.equal(response.payload.message, 'Unable to fetch departments');
+            assert.equal(Object.hasOwn(response.payload, 'error'), false);
+            assert.doesNotMatch(JSON.stringify(response.payload), /password|connection string/);
+        });
+    } finally {
+        console.error = originalConsoleError;
+    }
+});

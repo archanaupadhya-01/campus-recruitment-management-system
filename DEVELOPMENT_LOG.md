@@ -19,6 +19,9 @@
 - Verified student profile reads, updates, CSRF/role restrictions, and CGPA rejection against MySQL; added focused controller tests.
 - Built a same-origin student registration/login and profile frontend with secure cookie/CSRF API integration and responsive styling.
 - Verified the browser flow from account creation through profile save and logout; removed the temporary test account.
+- Added admin-only company-account provisioning and one-time initial-admin setup, plus role-based admin dashboard pages.
+- Implemented admin placement-drive CRUD with transactional job-opening and CGPA-eligibility records, CSRF/role protection, and deletion conflicts for drives with applications.
+- Added nullable `job_openings.salary_package` via `database/migrations/20261228_add_job_opening_salary_package.sql`; the migration was applied to the configured project database.
 
 ## Existing implementation
 
@@ -41,4 +44,4 @@
 
 ## Pending
 
-- Implement company profiles, placement-drive, job-opening, eligibility, and application APIs with validation and authorization.
+- Implement dedicated multi-opening/job management, richer eligibility criteria (including graduation year and departments), applications, and selection/placement result workflows.

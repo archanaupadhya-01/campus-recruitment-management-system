@@ -39,10 +39,10 @@ async function getDepartments(req, res) {
             data: departments
         });
     } catch (error) {
+        console.error('Department list failed:', error.code || 'unknown database error');
         return res.status(500).json({
             success: false,
-            message: 'Unable to fetch departments',
-            error: error.code || error.message
+            message: 'Unable to fetch departments'
         });
     }
 }
@@ -74,10 +74,10 @@ async function getDepartmentById(req, res) {
             data: rows[0]
         });
     } catch (error) {
+        console.error('Department lookup failed:', error.code || 'unknown database error');
         return res.status(500).json({
             success: false,
-            message: 'Unable to fetch department',
-            error: error.code || error.message
+            message: 'Unable to fetch department'
         });
     }
 }
@@ -115,10 +115,10 @@ async function createDepartment(req, res) {
             });
         }
 
+        console.error('Department creation failed:', error.code || 'unknown database error');
         return res.status(500).json({
             success: false,
-            message: 'Unable to create department',
-            error: error.code || error.message
+            message: 'Unable to create department'
         });
     }
 }
@@ -171,10 +171,10 @@ async function updateDepartment(req, res) {
             });
         }
 
+        console.error('Department update failed:', error.code || 'unknown database error');
         return res.status(500).json({
             success: false,
-            message: 'Unable to update department',
-            error: error.code || error.message
+            message: 'Unable to update department'
         });
     }
 }
@@ -216,10 +216,10 @@ async function deleteDepartment(req, res) {
             });
         }
 
+        console.error('Department deletion failed:', error.code || 'unknown database error');
         return res.status(500).json({
             success: false,
-            message: 'Unable to delete department',
-            error: error.code || error.message
+            message: 'Unable to delete department'
         });
     }
 }

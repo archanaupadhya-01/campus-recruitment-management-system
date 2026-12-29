@@ -86,6 +86,43 @@ function parseRegistration(body) {
     };
 }
 
+function parseCompanyAccount(body) {
+    if (!isObject(body)) {
+        return { error: 'A JSON object is required' };
+    }
+
+    if (Object.hasOwn(body, 'role')) {
+        return { error: 'Account role is assigned by the server' };
+    }
+    if (Object.keys(body).some((field) => field !== 'email' && field !== 'password')) {
+        return { error: 'Only email and password are allowed' };
+    }
+
+    const email = typeof body.email === 'string'
+        ? body.email.trim().toLowerCase()
+        : '';
+    if (
+        email.length > 254
+        || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+    ) {
+        return { error: 'A valid email address is required' };
+    }
+
+    if (
+        typeof body.password !== 'string'
+        || body.password.length < 12
+        || Buffer.byteLength(body.password, 'utf8') > 72
+    ) {
+        return {
+            error: 'Password must be at least 12 characters and no more than 72 UTF-8 bytes'
+        };
+    }
+
+    return {
+        value: { email, password: body.password }
+    };
+}
+
 function normalizeLogin(body) {
     if (!isObject(body)) {
         return null;
@@ -236,6 +273,49 @@ async function registerStudent(req, res) {
     }
 }
 
+async function createCompanyAccount(req, res) {
+    const parsed = parseCompanyAccount(req.body);
+    if (parsed.error) {
+        return res.status(400).json({
+            success: false,
+            message: parsed.error
+        });
+    }
+
+    const { email, password } = parsed.value;
+
+    try {
+        const passwordHash = await bcrypt.hash(password, BCRYPT_COST);
+        const [result] = await pool.execute(
+            'INSERT INTO users (email, password_hash, role) VALUES (?, ?, ?)',
+            [email, passwordHash, 'company']
+        );
+
+        return res.status(201).json({
+            success: true,
+            message: 'Company account created',
+            data: {
+                id: String(result.insertId),
+                email,
+                role: 'company'
+            }
+        });
+    } catch (error) {
+        if (error.code === 'ER_DUP_ENTRY') {
+            return res.status(409).json({
+                success: false,
+                message: 'An account with this email already exists'
+            });
+        }
+
+        console.error('Company account creation failed:', error.code || error.message);
+        return res.status(500).json({
+            success: false,
+            message: 'Unable to create company account'
+        });
+    }
+}
+
 async function login(req, res) {
     const credentials = normalizeLogin(req.body);
     if (!credentials) {
@@ -313,5 +393,6 @@ module.exports = {
     getCurrentUser,
     login,
     logout,
+    createCompanyAccount,
     registerStudent
 };

@@ -3,170 +3,970 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f7fb">
-    <title>Campus Connect | Recruitment Portal</title>
-    <link rel="stylesheet" href="/style.css">
-    <script src="/script.js" defer></script>
+    <meta name="theme-color" content="#F8FAFC">
+    <title>CampusConnect | Campus Recruitment Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css?v=20261229f">
+    <link rel="stylesheet" href="/saas-theme.css?v=20261229f">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <script src="/runtime-config.js" defer></script>
+    <script src="/formatters.js?v=20261229f" defer></script>
+    <script src="/dashboardShell.js?v=20261229f" defer></script>
+    <script src="/script.js?v=20261229f" defer></script>
 </head>
 <body>
     <header class="site-header">
-        <a class="brand" href="/" aria-label="Campus Connect home">
+        <a class="brand" href="/" aria-label="CampusConnect home">
             <span class="brand-mark" aria-hidden="true">C</span>
             <span>Campus<span class="brand-light">Connect</span></span>
         </a>
-        <span class="header-caption">STUDENT CAREER PORTAL</span>
+        <div class="site-header-right">
+            <span id="header-caption" class="header-caption">CHOOSE YOUR PORTAL</span>
+        </div>
     </header>
 
-    <main class="page-shell">
+    <main id="page-shell" class="page-shell is-landing">
         <section class="intro" aria-labelledby="page-title">
-            <p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
-            <h1 id="page-title">Make your next move <span>count.</span></h1>
+            <p class="eyebrow">CAMPUSCONNECT · RECRUITMENT PLATFORM</p>
+            <h1 id="page-title">Campus hiring, <span>structured and clear.</span></h1>
             <p class="intro-copy">
-                Keep your student profile ready and take the next step toward
-                opportunities built for you.
+                One unified workspace for students, recruiting partners, and placement cells to manage eligibility, applications, and interview schedules.
             </p>
             <div class="trust-note">
                 <span class="trust-icon" aria-hidden="true">✓</span>
-                Your account is private and protected
+                Role-based access with verified institutional workflows
             </div>
         </section>
 
-        <section class="portal-card" aria-label="Student account">
+        <section class="portal-card" aria-label="CampusConnect portals">
             <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
 
-            <section id="auth-view" class="auth-view" aria-labelledby="auth-title">
-                <div class="card-heading">
-                    <p class="eyebrow">STUDENT PORTAL</p>
-                    <h2 id="auth-title">Welcome back</h2>
-                    <p id="auth-description">Sign in to manage your profile.</p>
-                </div>
-
-                <div class="auth-tabs" role="tablist" aria-label="Account action">
-                    <button id="login-tab" class="auth-tab is-active" type="button"
-                        role="tab" aria-selected="true" aria-controls="login-panel">
-                        Sign in
-                    </button>
-                    <button id="register-tab" class="auth-tab" type="button"
-                        role="tab" aria-selected="false" aria-controls="register-panel">
-                        Create account
-                    </button>
-                </div>
-
-                <form id="login-panel" class="form-panel" aria-labelledby="login-tab">
-                    <label class="field">
-                        <span>Email address</span>
-                        <input id="login-email" name="email" type="email" autocomplete="email"
-                            maxlength="254" placeholder="you@university.edu" required>
-                    </label>
-                    <label class="field">
-                        <span>Password</span>
-                        <input name="password" type="password" autocomplete="current-password"
-                            minlength="12" maxlength="72" placeholder="At least 12 characters" required>
-                    </label>
-                    <button class="primary-button" type="submit">
-                        Sign in <span aria-hidden="true">→</span>
-                    </button>
-                    <p class="form-note">Your sign-in token stays in a secure, HttpOnly cookie.</p>
-                </form>
-
-                <form id="register-panel" class="form-panel" aria-labelledby="register-tab" hidden>
-                    <div class="field-row">
-                        <label class="field">
-                            <span>First name</span>
-                            <input name="first_name" type="text" autocomplete="given-name"
-                                maxlength="100" placeholder="First name" required>
-                        </label>
-                        <label class="field">
-                            <span>Last name</span>
-                            <input name="last_name" type="text" autocomplete="family-name"
-                                maxlength="100" placeholder="Last name" required>
-                        </label>
+            <section id="auth-view" class="auth-view" aria-label="Portal access">
+                <div id="portal-selection-view" class="portal-selection-view">
+                    <div class="portal-selection-heading">
+                        <p class="eyebrow">PORTAL SELECTION</p>
+                        <h2>Choose your workspace</h2>
+                        <p>Select the portal aligned with your CampusConnect account.</p>
                     </div>
-                    <label class="field">
-                        <span>University email</span>
-                        <input name="email" type="email" autocomplete="email"
-                            maxlength="254" placeholder="you@university.edu" required>
-                    </label>
-                    <label class="field">
-                        <span>Create password</span>
-                        <input name="password" type="password" autocomplete="new-password"
-                            minlength="12" maxlength="72" placeholder="At least 12 characters" required>
-                        <small>Use at least 12 characters.</small>
-                    </label>
-                    <button class="primary-button" type="submit">
-                        Create student account <span aria-hidden="true">→</span>
-                    </button>
-                    <p class="form-note">Registration is currently available to students only.</p>
-                </form>
+
+                    <div class="portal-options">
+                        <article class="portal-option-card">
+                            <div class="portal-option-icon student-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
+                                    <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+                                    <path d="m3 8 9-5 9 5-9 5-9-5Z" />
+                                </svg>
+                            </div>
+                            <h3>Student Portal</h3>
+                            <p>Manage your academic profile, check drive eligibility, apply to openings, and follow interview schedules.</p>
+                            <button class="portal-select-button" type="button" data-portal="student">
+                                <span>Login to Student Portal</span><span aria-hidden="true">→</span>
+                            </button>
+                        </article>
+
+                        <article class="portal-option-card">
+                            <div class="portal-option-icon company-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-3h4v3" />
+                                </svg>
+                            </div>
+                            <h3>Company / Recruiter Portal</h3>
+                            <p>Maintain your recruiter profile, submit placement drives, review applicants, and schedule interviews.</p>
+                            <button class="portal-select-button" type="button" data-portal="company">
+                                <span>Login to Company Portal</span><span aria-hidden="true">→</span>
+                            </button>
+                        </article>
+
+                        <article class="portal-option-card">
+                            <div class="portal-option-icon admin-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 3 20 6v5c0 5.2-3.4 8.4-8 10-4.6-1.6-8-4.8-8-10V6l8-3Z" />
+                                    <path d="m9 12 2 2 4-4" />
+                                </svg>
+                            </div>
+                            <h3>Administrator Portal</h3>
+                            <p>Review drive submissions, monitor campus-wide placement analytics, and publish announcements.</p>
+                            <button class="portal-select-button" type="button" data-portal="admin">
+                                <span>Login to Admin Portal</span><span aria-hidden="true">→</span>
+                            </button>
+                        </article>
+                    </div>
+                </div>
+
+                <div id="portal-login-view" class="portal-login-view" hidden>
+                    <div class="cc-split-login">
+                        <aside class="cc-split-panel" aria-label="Platform highlights">
+                            <div>
+                                <div class="cc-split-brand">
+                                    <span class="cc-split-brand-mark" aria-hidden="true">C</span>
+                                    <span>CampusConnect</span>
+                                </div>
+                                <h3 id="cc-login-panel-headline">Your campus placement workflow, organized.</h3>
+                                <p class="cc-split-panel-desc">
+                                    Track verified opportunities, real-time application updates, and interview schedules in one secure portal.
+                                </p>
+                            </div>
+
+                            <div class="cc-split-visual" aria-hidden="true">
+                                <svg viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="4" y="8" width="96" height="36" rx="6" fill="#14213D" stroke="#1E3358" />
+                                    <rect x="14" y="18" width="44" height="6" rx="3" fill="#2563EB" />
+                                    <rect x="14" y="29" width="68" height="5" rx="2.5" fill="#94A3B8" />
+                                    <rect x="112" y="8" width="96" height="36" rx="6" fill="#14213D" stroke="#1E3358" />
+                                    <rect x="122" y="18" width="38" height="6" rx="3" fill="#0D9488" />
+                                    <rect x="122" y="29" width="64" height="5" rx="2.5" fill="#94A3B8" />
+                                    <rect x="220" y="8" width="96" height="36" rx="6" fill="#14213D" stroke="#1E3358" />
+                                    <rect x="230" y="18" width="52" height="6" rx="3" fill="#2563EB" />
+                                    <rect x="230" y="29" width="60" height="5" rx="2.5" fill="#94A3B8" />
+                                    <rect x="4" y="54" width="312" height="34" rx="6" fill="#14213D" stroke="#1E3358" />
+                                    <circle cx="22" cy="71" r="6" fill="#0D9488" />
+                                    <rect x="38" y="68" width="120" height="6" rx="3" fill="#CBD5E1" />
+                                    <rect x="242" y="65" width="60" height="12" rx="6" fill="#1E3358" />
+                                </svg>
+                            </div>
+
+                            <ul class="cc-login-highlights">
+                                <li>
+                                    <span class="cc-highlight-dot" aria-hidden="true">✓</span>
+                                    <span>Automated CGPA, batch, and department eligibility matching</span>
+                                </li>
+                                <li>
+                                    <span class="cc-highlight-dot" aria-hidden="true">✓</span>
+                                    <span>Live application stage updates and interview calendar</span>
+                                </li>
+                                <li>
+                                    <span class="cc-highlight-dot" aria-hidden="true">✓</span>
+                                    <span>Protected with HttpOnly JWT sessions and CSRF verification</span>
+                                </li>
+                            </ul>
+                        </aside>
+
+                        <div class="cc-split-form">
+                            <button id="back-to-portals" class="back-button" type="button">
+                                <span aria-hidden="true">←</span> Back to portal selection
+                            </button>
+                            <div class="card-heading">
+                                <p id="portal-login-label" class="eyebrow">STUDENT PORTAL</p>
+                                <h2 id="auth-title">Sign in</h2>
+                                <p id="auth-description">Sign in with your student account.</p>
+                            </div>
+
+                            <div id="auth-tabs" class="auth-tabs" role="tablist" aria-label="Account action">
+                                <button id="login-tab" class="auth-tab is-active" type="button"
+                                    role="tab" aria-selected="true" aria-controls="login-panel">
+                                    Sign in
+                                </button>
+                                <button id="register-tab" class="auth-tab" type="button"
+                                    role="tab" aria-selected="false" aria-controls="register-panel">
+                                    Create student account
+                                </button>
+                            </div>
+
+                            <form id="login-panel" class="form-panel" aria-labelledby="auth-title">
+                                <label class="field">
+                                    <span>Email address</span>
+                                    <input id="login-email" name="email" type="email" autocomplete="username"
+                                        maxlength="254" placeholder="you@university.edu" required>
+                                </label>
+                                <label class="field">
+                                    <span>Password</span>
+                                    <input name="password" type="password" autocomplete="current-password"
+                                        minlength="12" maxlength="72" placeholder="At least 12 characters" required>
+                                </label>
+                                <div class="forgot-password-row">
+                                    <button id="forgot-password-link" class="text-button" type="button">
+                                        Forgot password?
+                                    </button>
+                                </div>
+                                <button class="primary-button" type="submit">
+                                    Sign in <span aria-hidden="true">→</span>
+                                </button>
+                                <p class="form-note">Your session token stays in a secure, HttpOnly cookie.</p>
+                            </form>
+
+                            <form id="register-panel" class="form-panel" aria-labelledby="register-tab" hidden>
+                                <div class="field-row">
+                                    <label class="field">
+                                        <span>First name</span>
+                                        <input name="first_name" type="text" autocomplete="given-name"
+                                            maxlength="100" placeholder="First name" required>
+                                    </label>
+                                    <label class="field">
+                                        <span>Last name</span>
+                                        <input name="last_name" type="text" autocomplete="family-name"
+                                            maxlength="100" placeholder="Last name" required>
+                                    </label>
+                                </div>
+                                <label class="field">
+                                    <span>University email</span>
+                                    <input name="email" type="email" autocomplete="email"
+                                        maxlength="254" placeholder="you@university.edu" required>
+                                </label>
+                                <label class="field">
+                                    <span>Create password</span>
+                                    <input name="password" type="password" autocomplete="new-password"
+                                        minlength="12" maxlength="72" placeholder="At least 12 characters" required>
+                                    <small>Use at least 12 characters.</small>
+                                </label>
+                                <button class="primary-button" type="submit">
+                                    Create student account <span aria-hidden="true">→</span>
+                                </button>
+                                <p class="form-note">Registration is currently available to students only.</p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
             </section>
 
+            <!-- ============================================================
+                 STUDENT DASHBOARD WORKSPACE
+                 ============================================================ -->
             <section id="profile-view" class="profile-view" aria-labelledby="profile-title" hidden>
-                <div class="profile-heading">
-                    <div>
-                        <p class="eyebrow">YOUR STUDENT PROFILE</p>
-                        <h2 id="profile-title">Your details</h2>
-                        <p id="profile-email" class="profile-email"></p>
+                <div id="student-section-profile" class="cc-student-section" hidden>
+                    <div class="cc-section-header">
+                        <div>
+                            <p class="eyebrow">STUDENT PROFILE</p>
+                            <h2 id="profile-title">Academic &amp; Contact Profile</h2>
+                            <p id="profile-email" class="cc-section-sub"></p>
+                        </div>
+                        <div class="cc-section-actions">
+                            <button id="student-edit-profile-btn" class="primary-button" type="button">
+                                Edit Profile
+                            </button>
+                            <button id="logout-button" class="secondary-button" type="button">Sign out</button>
+                        </div>
                     </div>
-                    <button id="logout-button" class="text-button" type="button">Sign out</button>
+
+                    <div id="student-profile-completion-card" class="cc-profile-completion-card">
+                        <div class="cc-profile-completion-bar-wrap">
+                            <div class="cc-profile-completion-top">
+                                <span>Profile Completion</span>
+                                <span id="student-profile-completion-pct">0%</span>
+                            </div>
+                            <div class="cc-completion-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="student-profile-completion-bar">
+                                <div class="cc-completion-fill" id="student-profile-completion-fill" style="width: 0%;"></div>
+                            </div>
+                            <p id="student-profile-missing-hint" class="cc-missing-fields"></p>
+                        </div>
+                        <span id="student-profile-status-badge" class="cc-status-badge">Loading…</span>
+                    </div>
+
+                    <div id="student-profile-summary" hidden></div>
+
+                    <form id="profile-form" class="form-panel" hidden>
+                        <div class="field-row">
+                            <label class="field">
+                                <span>First name</span>
+                                <input name="firstName" type="text" autocomplete="given-name"
+                                    maxlength="100" required>
+                            </label>
+                            <label class="field">
+                                <span>Last name</span>
+                                <input name="lastName" type="text" autocomplete="family-name"
+                                    maxlength="100" required>
+                            </label>
+                        </div>
+                        <div class="field-row">
+                            <label class="field">
+                                <span>Student number <em>Optional</em></span>
+                                <input name="studentNumber" type="text" maxlength="50"
+                                    placeholder="Your student ID">
+                            </label>
+                            <label class="field">
+                                <span>Phone <em>Optional</em></span>
+                                <input name="phone" type="tel" autocomplete="tel" maxlength="30"
+                                    placeholder="+91 98765 43210">
+                            </label>
+                        </div>
+                        <div class="field-row">
+                            <label class="field">
+                                <span>Department <em>Optional</em></span>
+                                <select name="departmentId" id="profile-department-select">
+                                    <option value="">Loading departments…</option>
+                                </select>
+                            </label>
+                            <label class="field">
+                                <span>Graduation year <em>Optional</em></span>
+                                <input name="graduationYear" type="number" min="1900" max="65535"
+                                    step="1" inputmode="numeric" placeholder="e.g. 2027">
+                            </label>
+                        </div>
+                        <div class="field-row">
+                            <label class="field">
+                                <span>Degree program <em>Optional</em></span>
+                                <input name="degreeProgram" type="text" maxlength="150"
+                                    placeholder="e.g. B.Tech Computer Science">
+                            </label>
+                            <label class="field">
+                                <span>CGPA <em>0.00–10.00</em></span>
+                                <input name="cgpa" type="number" min="0" max="10" step="0.01"
+                                    inputmode="decimal" placeholder="e.g. 8.75">
+                            </label>
+                        </div>
+                        <div class="company-form-actions" style="display:flex; flex-wrap:wrap; gap:10px;">
+                            <button class="primary-button" type="submit">
+                                Save profile <span aria-hidden="true">→</span>
+                            </button>
+                            <button id="profile-cancel-edit-btn" class="secondary-button" type="button">
+                                Cancel
+                            </button>
+                        </div>
+                        <p class="form-note">Only your own student profile can be viewed or changed.</p>
+                    </form>
+                </div>
+            </section>
+
+            <section id="student-placement-view" class="student-placement-view"
+                aria-labelledby="student-placement-title" hidden>
+
+                <!-- 1. STUDENT OVERVIEW SECTION -->
+                <section id="student-section-overview" class="cc-student-section" aria-labelledby="student-greeting-title">
+                    <div class="cc-section-header">
+                        <div>
+                            <p class="eyebrow">STUDENT OVERVIEW</p>
+                            <h2 id="student-greeting-title">Good day</h2>
+                            <p id="student-greeting-subtitle" class="cc-section-sub">Here's your placement journey at a glance.</p>
+                        </div>
+                        <div class="cc-section-actions">
+                            <button type="button" class="secondary-button" data-student-nav="profile">
+                                View Profile
+                            </button>
+                            <button type="button" class="primary-button" data-student-nav="opportunities">
+                                Explore Opportunities →
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="student-overview-cards" class="student-overview-cards"
+                        aria-live="polite" aria-busy="true">
+                        <p class="student-state">Loading your placement overview…</p>
+                    </div>
+
+                    <section class="cc-panel" aria-labelledby="student-progress-title">
+                        <div class="cc-panel-head">
+                            <div>
+                                <p class="eyebrow">PLACEMENT JOURNEY</p>
+                                <h3 id="student-progress-title">Application Progress Pipeline</h3>
+                            </div>
+                            <button type="button" class="cc-view-all-btn" data-student-nav="applications">
+                                View Applications →
+                            </button>
+                        </div>
+                        <div id="student-placement-progress" class="student-placement-progress"
+                            aria-live="polite" aria-busy="true">
+                            <p class="student-state">Loading your progress…</p>
+                        </div>
+                    </section>
+
+                    <div class="cc-overview-grid">
+                        <section class="cc-panel" aria-labelledby="overview-recent-apps-title">
+                            <div class="cc-panel-head">
+                                <div>
+                                    <p class="eyebrow">RECENT ACTIVITY</p>
+                                    <h3 id="overview-recent-apps-title">Recent Applications</h3>
+                                </div>
+                                <button type="button" class="cc-view-all-btn" data-student-nav="applications">
+                                    View all →
+                                </button>
+                            </div>
+                            <div id="student-overview-recent-apps" class="cc-mini-list" aria-live="polite">
+                                <p class="student-state">Loading applications…</p>
+                            </div>
+                        </section>
+
+                        <section class="cc-panel" aria-labelledby="overview-upcoming-interviews-title">
+                            <div class="cc-panel-head">
+                                <div>
+                                    <p class="eyebrow">SCHEDULE</p>
+                                    <h3 id="overview-upcoming-interviews-title">Upcoming Interviews</h3>
+                                </div>
+                                <button type="button" class="cc-view-all-btn" data-student-nav="interviews">
+                                    View all →
+                                </button>
+                            </div>
+                            <div id="student-overview-upcoming-interviews" class="cc-mini-list" aria-live="polite">
+                                <p class="student-state">Loading interviews…</p>
+                            </div>
+                        </section>
+
+                        <section class="cc-panel" aria-labelledby="overview-recommended-title">
+                            <div class="cc-panel-head">
+                                <div>
+                                    <p class="eyebrow">MATCHED FOR YOU</p>
+                                    <h3 id="overview-recommended-title">Recommended Opportunities</h3>
+                                </div>
+                                <button type="button" class="cc-view-all-btn" data-student-nav="opportunities">
+                                    View all →
+                                </button>
+                            </div>
+                            <div id="student-overview-recommended" class="cc-mini-list" aria-live="polite">
+                                <p class="student-state">Loading recommendations…</p>
+                            </div>
+                        </section>
+
+                        <section class="cc-panel" aria-labelledby="overview-announcements-title">
+                            <div class="cc-panel-head">
+                                <div>
+                                    <p class="eyebrow">UPDATES</p>
+                                    <h3 id="overview-announcements-title">Latest Announcements</h3>
+                                </div>
+                                <button type="button" class="cc-view-all-btn" data-student-nav="announcements">
+                                    View all →
+                                </button>
+                            </div>
+                            <div id="student-overview-announcements" class="cc-mini-list" aria-live="polite">
+                                <p class="student-state">Loading announcements…</p>
+                            </div>
+                        </section>
+                    </div>
+                </section>
+
+                <!-- 2. PLACEMENT OPPORTUNITIES SECTION -->
+                <section id="student-section-opportunities" class="cc-student-section" aria-labelledby="student-placement-title" hidden>
+                    <div class="cc-section-header">
+                        <div>
+                            <p class="eyebrow">JOB DISCOVERY</p>
+                            <h2 id="student-placement-title">Placement Opportunities</h2>
+                            <p class="cc-section-sub">Explore published campus drives and verify your eligibility before applying.</p>
+                        </div>
+                        <span id="student-opportunities-count" class="cc-count-pill">Loading…</span>
+                    </div>
+
+                    <form id="student-opportunity-filters" class="student-opportunity-filters"
+                        role="search" aria-label="Filter placement opportunities">
+                        <label class="field student-search-field">
+                            <span>Search</span>
+                            <input id="student-opportunity-search" type="search"
+                                placeholder="Search by company or job role…">
+                        </label>
+                        <label class="field">
+                            <span>Location</span>
+                            <select id="student-location-filter">
+                                <option value="">All locations</option>
+                            </select>
+                        </label>
+                        <label class="field">
+                            <span>Employment Type</span>
+                            <select id="student-employment-type-filter">
+                                <option value="">All types</option>
+                                <option value="full_time">Full-time</option>
+                                <option value="internship">Internship</option>
+                                <option value="contract">Contract</option>
+                            </select>
+                        </label>
+                        <label class="field">
+                            <span>Package</span>
+                            <select id="student-package-filter">
+                                <option value="">All packages</option>
+                            </select>
+                        </label>
+                        <label class="field">
+                            <span>Eligibility</span>
+                            <select id="student-eligibility-filter">
+                                <option value="">All opportunities</option>
+                                <option value="eligible">Eligible</option>
+                                <option value="ineligible">Not eligible</option>
+                                <option value="applied">Already applied</option>
+                            </select>
+                        </label>
+                        <button id="student-clear-filters" class="secondary-button" type="button">
+                            Clear filters
+                        </button>
+                    </form>
+
+                    <div id="student-opportunities-list" aria-live="polite"></div>
+                </section>
+
+                <!-- 3. MY APPLICATIONS SECTION -->
+                <section id="student-section-applications" class="cc-student-section" aria-labelledby="student-applications-title" hidden>
+                    <div class="cc-section-header">
+                        <div>
+                            <p class="eyebrow">APPLICATION TRACKER</p>
+                            <h2 id="student-applications-title">My Applications</h2>
+                            <p class="cc-section-sub">Track the status and latest review updates for every role you applied to.</p>
+                        </div>
+                        <span id="student-applications-count" class="cc-count-pill">Loading…</span>
+                    </div>
+
+                    <div id="student-applications-filters" class="cc-filter-toolbar" role="search" aria-label="Filter my applications">
+                        <input id="student-app-search" type="search"
+                            placeholder="Search by job title or company…"
+                            aria-label="Search applications">
+                        <select id="student-app-status-filter" aria-label="Filter applications by status">
+                            <option value="">All Statuses</option>
+                            <option value="submitted">Submitted</option>
+                            <option value="under_review">Under Review</option>
+                            <option value="shortlisted">Shortlisted</option>
+                            <option value="interview">Interview</option>
+                            <option value="selected">Selected</option>
+                            <option value="rejected">Rejected</option>
+                            <option value="withdrawn">Withdrawn</option>
+                        </select>
+                        <button id="student-app-clear-filters" class="secondary-button" type="button">
+                            Clear filters
+                        </button>
+                    </div>
+
+                    <div id="student-applications-list" aria-live="polite"></div>
+                </section>
+
+                <!-- 4. INTERVIEWS SECTION -->
+                <section id="student-section-interviews" class="cc-student-section" aria-labelledby="student-interviews-title" hidden>
+                    <div class="cc-section-header">
+                        <div>
+                            <p class="eyebrow">INTERVIEW SCHEDULE</p>
+                            <h2 id="student-interviews-title">Interviews</h2>
+                            <p class="cc-section-sub">View upcoming rounds, join online meetings, and review completed interviews.</p>
+                        </div>
+                        <span id="student-interviews-count" class="cc-count-pill">Loading…</span>
+                    </div>
+
+                    <div id="student-interviews-list" class="cc-student-section" aria-live="polite">
+                        <section class="cc-interview-subsection" aria-labelledby="interviews-upcoming-heading">
+                            <h3 id="interviews-upcoming-heading" class="cc-subsection-title">Upcoming Interviews</h3>
+                            <div id="student-interviews-upcoming-list" class="cc-interviews-grid"></div>
+                        </section>
+                        <section class="cc-interview-subsection" aria-labelledby="interviews-completed-heading">
+                            <h3 id="interviews-completed-heading" class="cc-subsection-title">Completed &amp; Past Interviews</h3>
+                            <div id="student-interviews-completed-list" class="cc-interviews-grid"></div>
+                        </section>
+                    </div>
+                </section>
+
+                <!-- 5. ANNOUNCEMENTS SECTION -->
+                <section id="student-section-announcements" class="cc-student-section" aria-labelledby="student-announcements-title" hidden>
+                    <div class="cc-section-header">
+                        <div>
+                            <p class="eyebrow">CAMPUS UPDATES</p>
+                            <h2 id="student-announcements-title">Announcements</h2>
+                            <p class="cc-section-sub">Official placement cell notices, deadlines, and campus updates.</p>
+                        </div>
+                        <span id="student-announcements-count" class="cc-count-pill">Loading…</span>
+                    </div>
+
+                    <div id="student-announcements-list" aria-live="polite"></div>
+                </section>
+            </section>
+
+            <!-- ============================================================
+                 COMPANY / RECRUITER DASHBOARD (PRESERVED)
+                 ============================================================ -->
+            <section id="company-view" class="company-view" aria-labelledby="company-title" hidden>
+                <div class="company-hero-bar">
+                    <div class="company-hero-left">
+                        <p class="eyebrow">RECRUITER WORKSPACE</p>
+                        <h2 id="company-title">Company Dashboard</h2>
+                        <p id="company-email" class="profile-email"></p>
+                    </div>
+                    <div class="company-hero-right">
+                        <span id="cc-company-date" class="admin-date-pill"></span>
+                        <button id="company-logout-button" class="text-button admin-logout-btn" type="button">Sign out</button>
+                    </div>
                 </div>
 
-                <form id="profile-form" class="form-panel">
+                <section id="company-details" class="company-details company-profile-card" aria-label="Company details" hidden>
+                    <div class="company-profile-top">
+                        <div class="company-avatar" id="cc-company-avatar" aria-hidden="true">CO</div>
+                        <div class="company-name-card">
+                            <p class="eyebrow">ORGANIZATION PROFILE</p>
+                            <h3 id="company-detail-name"></h3>
+                            <p id="company-detail-industry"></p>
+                        </div>
+                        <div class="company-actions">
+                            <button id="company-edit-button" class="primary-button" type="button">
+                                Edit Profile
+                            </button>
+                            <button id="company-delete-button" class="danger-button" type="button">
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                    <dl class="company-detail-list">
+                        <div>
+                            <dt>Website</dt>
+                            <dd id="company-detail-website"></dd>
+                        </div>
+                        <div>
+                            <dt>Contact email</dt>
+                            <dd id="company-detail-contact-email"></dd>
+                        </div>
+                        <div>
+                            <dt>Contact phone</dt>
+                            <dd id="company-detail-contact-phone"></dd>
+                        </div>
+                        <div class="company-description-row">
+                            <dt>Description</dt>
+                            <dd id="company-detail-description"></dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <div id="company-create-intro" class="company-create-intro" hidden>
+                    <p class="company-empty-title">Set up your company profile</p>
+                    <p>Your profile will be connected to the company account you signed in with.</p>
+                </div>
+
+                <form id="company-form" class="form-panel company-form" hidden>
                     <div class="field-row">
                         <label class="field">
-                            <span>First name</span>
-                            <input name="firstName" type="text" autocomplete="given-name"
-                                maxlength="100" required>
+                            <span>Company name</span>
+                            <input name="name" type="text" maxlength="200" required>
                         </label>
                         <label class="field">
-                            <span>Last name</span>
-                            <input name="lastName" type="text" autocomplete="family-name"
-                                maxlength="100" required>
+                            <span>Industry <em>Optional</em></span>
+                            <input name="industry" type="text" maxlength="100">
                         </label>
                     </div>
                     <label class="field">
-                        <span>Student number <em>Optional</em></span>
-                        <input name="studentNumber" type="text" maxlength="50"
-                            placeholder="Your student ID">
+                        <span>Website <em>Optional</em></span>
+                        <input name="website" type="url" maxlength="255"
+                            placeholder="https://example.com">
                     </label>
                     <label class="field">
-                        <span>Phone <em>Optional</em></span>
-                        <input name="phone" type="tel" autocomplete="tel" maxlength="30"
-                            placeholder="+1 555 0100">
+                        <span>Company description <em>Optional</em></span>
+                        <textarea name="description" rows="4" maxlength="65535"
+                            placeholder="Tell students about your organization"></textarea>
                     </label>
                     <div class="field-row">
                         <label class="field">
-                            <span>Department ID <em>Optional</em></span>
-                            <input name="departmentId" type="number" min="1" max="65535"
-                                step="1" inputmode="numeric" placeholder="e.g. 2">
+                            <span>Contact email <em>Optional</em></span>
+                            <input name="contactEmail" type="email" maxlength="254"
+                                placeholder="careers@example.com">
                         </label>
                         <label class="field">
-                            <span>Graduation year <em>Optional</em></span>
-                            <input name="graduationYear" type="number" min="1900" max="65535"
-                                step="1" inputmode="numeric" placeholder="e.g. 2027">
+                            <span>Contact phone <em>Optional</em></span>
+                            <input name="contactPhone" type="tel" maxlength="30"
+                                placeholder="+1 555 0100">
                         </label>
                     </div>
-                    <label class="field">
-                        <span>Degree program <em>Optional</em></span>
-                        <input name="degreeProgram" type="text" maxlength="150"
-                            placeholder="e.g. Computer Science">
-                    </label>
-                    <label class="field">
-                        <span>CGPA <em>0.00–10.00</em></span>
-                        <input name="cgpa" type="number" min="0" max="10" step="0.01"
-                            inputmode="decimal" placeholder="e.g. 8.75">
-                    </label>
-                    <button class="primary-button" type="submit">
-                        Save profile <span aria-hidden="true">→</span>
-                    </button>
-                    <p class="form-note">Only your own student profile can be viewed or changed.</p>
+                    <p class="form-note">Your sign-in email is managed by your account and cannot be changed here.</p>
+                    <div class="company-form-actions">
+                        <button id="company-submit-button" class="primary-button" type="submit">
+                            Create company profile
+                        </button>
+                        <button id="company-cancel-button" class="secondary-button" type="button" hidden>
+                            Cancel
+                        </button>
+                    </div>
                 </form>
+
+                <section id="company-placement-drives-section" class="company-placement-drives-section"
+                    aria-labelledby="company-placement-drives-title" hidden>
+                    <div class="student-section-heading cc-drives-header">
+                        <div>
+                            <p class="eyebrow">RECRUITMENT PIPELINE</p>
+                            <h3 id="company-placement-drives-title">My Placement Drives</h3>
+                        </div>
+                        <div class="cc-drives-header-actions">
+                            <button id="company-refresh-drives-btn" class="secondary-button" type="button">
+                                Refresh
+                            </button>
+                            <button id="company-open-drive-modal" class="primary-button" type="button">
+                                + Create Placement Drive
+                            </button>
+                        </div>
+                    </div>
+                    <div id="company-overview-cards" class="student-overview-cards" aria-live="polite"></div>
+                    <div id="company-drive-feedback" class="cc-ats-feedback" role="status" aria-live="polite" hidden></div>
+                    <div class="cc-drive-tabs" role="tablist" aria-label="Placement drive views">
+                        <button id="company-tab-approved" class="cc-drive-tab is-active" type="button"
+                            role="tab" aria-selected="true" aria-controls="company-drives-approved-panel">
+                            Approved Drives <span id="company-approved-count" class="cc-tab-count">0</span>
+                        </button>
+                        <button id="company-tab-submissions" class="cc-drive-tab" type="button"
+                            role="tab" aria-selected="false" aria-controls="company-drives-submissions-panel">
+                            My Submissions <span id="company-submissions-count" class="cc-tab-count">0</span>
+                        </button>
+                    </div>
+                    <div id="company-drives-approved-panel" role="tabpanel" aria-labelledby="company-tab-approved">
+                        <div id="company-placement-drives-list" class="placement-drive-list"
+                            aria-live="polite"></div>
+                    </div>
+                    <div id="company-drives-submissions-panel" role="tabpanel" aria-labelledby="company-tab-submissions" hidden>
+                        <div id="company-submissions-list" class="cc-ats-table-wrap"
+                            aria-live="polite"></div>
+                    </div>
+                </section>
+
+                <section id="company-interviews-section" class="company-applications-section"
+                    aria-labelledby="company-interviews-title" hidden>
+                    <div class="student-section-heading">
+                        <div>
+                            <p class="eyebrow">INTERVIEW SCHEDULE</p>
+                            <h3 id="company-interviews-title">Scheduled Interviews</h3>
+                        </div>
+                    </div>
+                    <div id="company-interviews-list" class="placement-drive-list"
+                        aria-live="polite"></div>
+                </section>
+
+                <section id="company-applications-section" class="company-applications-section"
+                    aria-labelledby="company-applications-title" hidden>
+                    <div class="student-section-heading cc-ats-header">
+                        <div>
+                            <p class="eyebrow">RECRUITMENT PIPELINE</p>
+                            <h3 id="company-applications-title">Student Applications</h3>
+                        </div>
+                        <p id="company-app-summary" class="cc-ats-summary" aria-live="polite">Loading applications…</p>
+                    </div>
+                    <div id="company-app-toolbar" class="cc-ats-toolbar" role="search" aria-label="Filter student applications">
+                        <input id="company-app-search" type="search"
+                            placeholder="Search by student name, email, role, or department…"
+                            aria-label="Search applications">
+                        <select id="company-app-status-filter" aria-label="Filter applications by status">
+                            <option value="">All Statuses</option>
+                            <option value="submitted">Submitted</option>
+                            <option value="under_review">Under Review</option>
+                            <option value="shortlisted">Shortlisted</option>
+                            <option value="interview">Interview</option>
+                            <option value="selected">Selected</option>
+                            <option value="rejected">Rejected</option>
+                            <option value="withdrawn">Withdrawn</option>
+                        </select>
+                        <button id="company-app-clear-filters" class="secondary-button" type="button">
+                            Clear Filters
+                        </button>
+                    </div>
+                    <div id="company-app-feedback" class="cc-ats-feedback" role="status" aria-live="polite" hidden></div>
+                    <div id="company-applications-list" class="cc-ats-table-wrap"
+                        aria-live="polite"></div>
+                </section>
+            </section>
+
+            <!-- ============================================================
+                 ADMINISTRATOR DASHBOARD (PRESERVED)
+                 ============================================================ -->
+            <section id="admin-view" class="admin-view" aria-labelledby="admin-title" hidden>
+                <div class="admin-hero-bar">
+                    <div class="admin-hero-left">
+                        <p class="eyebrow">CAMPUSCONNECT ADMINISTRATION</p>
+                        <h2 id="admin-title">Dashboard Overview</h2>
+                        <p id="admin-welcome" class="profile-email"></p>
+                    </div>
+                    <div class="admin-hero-right">
+                        <span id="cc-admin-date" class="admin-date-pill"></span>
+                        <button id="admin-analytics-refresh" class="secondary-button" type="button">
+                            Refresh analytics
+                        </button>
+                        <button id="admin-logout-button" class="text-button admin-logout-btn" type="button">Log out</button>
+                    </div>
+                </div>
+
+                <section class="admin-analytics-section" aria-labelledby="admin-analytics-title">
+                    <div class="admin-section-bar">
+                        <div>
+                            <h3 id="admin-analytics-title">Placement Metrics</h3>
+                            <p class="admin-account-description">
+                                Live recruitment performance and outcomes synced from your database.
+                            </p>
+                        </div>
+                        <p id="admin-analytics-state" class="analytics-state" role="status"
+                            aria-live="polite">Loading analytics…</p>
+                    </div>
+
+                    <div id="admin-overview-cards" class="admin-overview-cards"
+                        aria-busy="true"></div>
+
+                    <div class="admin-analytics-grid">
+                        <section class="admin-analytics-panel" aria-labelledby="department-statistics-title">
+                            <div class="analytics-panel-heading">
+                                <h4 id="department-statistics-title">Department-wise Placements</h4>
+                                <p>Selected students compared with department totals</p>
+                            </div>
+                            <div id="department-statistics-chart" class="analytics-chart"
+                                aria-live="polite"></div>
+                        </section>
+                        <section class="admin-analytics-panel" aria-labelledby="application-status-title">
+                            <div class="analytics-panel-heading">
+                                <h4 id="application-status-title">Application Status</h4>
+                                <p>Distribution of applications by current stage</p>
+                            </div>
+                            <div id="application-status-chart" class="analytics-chart"
+                                aria-live="polite"></div>
+                        </section>
+                        <section class="admin-analytics-panel admin-span-2" aria-labelledby="company-statistics-title">
+                            <div class="analytics-panel-heading">
+                                <h4 id="company-statistics-title">Company-wise Applicants</h4>
+                                <p>Total applicants and selected candidates across recruiting partners</p>
+                            </div>
+                            <div id="company-statistics-chart" class="analytics-chart"
+                                aria-live="polite"></div>
+                        </section>
+                        <section class="admin-analytics-panel admin-span-2" aria-labelledby="recent-applications-title">
+                            <div class="analytics-panel-heading">
+                                <h4 id="recent-applications-title">Recent Applications</h4>
+                                <p>Latest student submissions across all placement drives</p>
+                            </div>
+                            <div id="recent-applications-table" class="analytics-table-wrap"
+                                aria-live="polite"></div>
+                        </section>
+                        <section class="admin-analytics-panel admin-span-2" aria-labelledby="upcoming-interviews-title">
+                            <div class="analytics-panel-heading">
+                                <h4 id="upcoming-interviews-title">Upcoming Interviews</h4>
+                                <p>Scheduled interviews that have not yet taken place</p>
+                            </div>
+                            <div id="upcoming-interviews-table" class="analytics-table-wrap"
+                                aria-live="polite"></div>
+                        </section>
+                    </div>
+                </section>
+                <section class="admin-account-section" aria-labelledby="create-company-account-title">
+                    <div>
+                        <p class="eyebrow">ACCOUNT MANAGEMENT</p>
+                        <h3 id="create-company-account-title">Create Company Account</h3>
+                        <p class="admin-account-description">
+                            Create login credentials for a company partner.
+                        </p>
+                    </div>
+                    <form id="admin-company-account-form" class="form-panel">
+                        <label class="field">
+                            <span>Company login email</span>
+                            <input name="email" type="email" autocomplete="email"
+                                maxlength="254" placeholder="careers@example.com" required>
+                        </label>
+                        <label class="field">
+                            <span>Temporary password</span>
+                            <input name="password" type="password" autocomplete="new-password"
+                                minlength="12" maxlength="72" placeholder="At least 12 characters" required>
+                            <small>Use at least 12 characters. Share it with the company securely.</small>
+                        </label>
+                        <button id="admin-company-account-submit" class="primary-button" type="submit">
+                            Create company account <span aria-hidden="true">→</span>
+                        </button>
+                    </form>
+                </section>
+                <section class="admin-account-section" id="admin-drive-approvals-section" aria-labelledby="admin-drive-approvals-title">
+                    <div class="admin-section-bar">
+                        <div>
+                            <p class="eyebrow">APPROVAL WORKFLOW</p>
+                            <h3 id="admin-drive-approvals-title">Drive Approvals</h3>
+                            <p class="admin-account-description">
+                                Review, approve, or reject placement drives submitted by companies.
+                            </p>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <span id="cc-pending-count-badge" class="admin-date-pill">Pending: —</span>
+                            <button id="cc-refresh-pending-btn" class="secondary-button" type="button">Refresh</button>
+                        </div>
+                    </div>
+                    <div id="cc-pending-drives-container" class="analytics-table-wrap" aria-live="polite">
+                        <p class="student-state">Loading pending drive submissions…</p>
+                    </div>
+                </section>
+                <section class="admin-account-section" aria-labelledby="placement-drives-title">
+                    <div>
+                        <p class="eyebrow">RECRUITMENT MANAGEMENT</p>
+                        <h3 id="placement-drives-title">Placement Drives</h3>
+                        <p class="admin-account-description">
+                            Create, update, and manage company recruitment drives.
+                        </p>
+                    </div>
+                    <form id="placement-drive-form" class="form-panel">
+                        <label class="field">
+                            <span>Company</span>
+                            <select name="companyId" required>
+                                <option value="">Select a company</option>
+                            </select>
+                        </label>
+                        <label class="field">
+                            <span>Drive status</span>
+                            <select name="status" required>
+                                <option value="draft">Draft</option>
+                                <option value="published">Published</option>
+                                <option value="closed">Closed</option>
+                            </select>
+                        </label>
+                        <div class="field-row">
+                            <label class="field">
+                                <span>Job role</span>
+                                <input name="jobRole" type="text" maxlength="200" required>
+                            </label>
+                            <label class="field">
+                                <span>Employment type</span>
+                                <select name="employmentType" required>
+                                    <option value="">Select type</option>
+                                    <option value="internship">Internship</option>
+                                    <option value="full_time">Full-time</option>
+                                    <option value="contract">Contract</option>
+                                </select>
+                            </label>
+                        </div>
+                        <label class="field">
+                            <span>Description</span>
+                            <textarea name="description" rows="4" maxlength="5000"></textarea>
+                        </label>
+                        <div class="field-row">
+                            <label class="field">
+                                <span>Minimum CGPA</span>
+                                <input name="minimumCgpa" type="number" min="0" max="10"
+                                    step="0.01" inputmode="decimal" required>
+                            </label>
+                            <label class="field">
+                                <span>Application deadline</span>
+                                <input name="applicationDeadline" type="datetime-local" required>
+                            </label>
+                        </div>
+                        <label class="field">
+                            <span>Package <em>Optional</em></span>
+                            <input name="salaryPackage" type="text" maxlength="100"
+                                placeholder="e.g. 12 LPA">
+                        </label>
+                        <div class="company-form-actions">
+                            <button id="placement-drive-submit" class="primary-button" type="submit">
+                                Create placement drive <span aria-hidden="true">→</span>
+                            </button>
+                            <button id="placement-drive-cancel" class="secondary-button" type="button" hidden>
+                                Cancel edit
+                            </button>
+                        </div>
+                        <p id="placement-drive-company-hint" class="form-note" hidden>
+                            Create a company profile before adding a placement drive.
+                        </p>
+                    </form>
+                    <div id="placement-drive-list" class="placement-drive-list"
+                        aria-label="Existing placement drives" aria-live="polite"></div>
+                </section>
+                <section class="admin-account-section" aria-labelledby="admin-announcements-title">
+                    <div>
+                        <p class="eyebrow">COMMUNICATIONS</p>
+                        <h3 id="admin-announcements-title">Announcements</h3>
+                        <p class="admin-account-description">
+                            Publish announcements to students, companies, or everyone.
+                        </p>
+                    </div>
+                    <form id="admin-announcement-form" class="form-panel">
+                        <label class="field">
+                            <span>Title</span>
+                            <input name="title" type="text" maxlength="200" placeholder="Announcement title" required>
+                        </label>
+                        <label class="field">
+                            <span>Audience</span>
+                            <select name="audience" required>
+                                <option value="all">All users</option>
+                                <option value="students">Students only</option>
+                                <option value="companies">Companies only</option>
+                            </select>
+                        </label>
+                        <label class="field">
+                            <span>Message</span>
+                            <textarea name="message" rows="3" maxlength="5000" placeholder="Write the announcement..." required></textarea>
+                        </label>
+                        <button id="admin-announcement-submit" class="primary-button" type="submit">
+                            Publish announcement <span aria-hidden="true">→</span>
+                        </button>
+                    </form>
+                    <div id="admin-announcements-list" class="placement-drive-list" aria-live="polite"></div>
+                </section>
             </section>
         </section>
     </main>
 
     <footer class="site-footer">
-        <span>Campus Recruitment Management System</span>
-        <span>Built for your next opportunity</span>
+        <span>CampusConnect · Campus Recruitment Management System</span>
+        <span>Built for students, recruiters, and placement cells</span>
     </footer>
 </body>
 </html>

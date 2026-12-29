@@ -5,6 +5,7 @@ node_modules/
 .env
 .env.*
 !.env.example
+database/demo-credentials.local.json
 
 # Logs
 *.log

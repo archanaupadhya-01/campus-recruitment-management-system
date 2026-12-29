@@ -10,8 +10,12 @@ const cookieParser = require('cookie-parser');
 const cors = require('cors');
 const { testConnection } = require('./config/db');
 const { getAuthConfig } = require('./config/auth');
+const { getPublicApiBaseUrl } = require('./config/runtime');
+const adminRoutes = require('./routes/admin');
 const authRoutes = require('./routes/auth');
+const companyRoutes = require('./routes/companies');
 const departmentRoutes = require('./routes/departments');
+const placementDriveRoutes = require('./routes/placementDrives');
 const studentRoutes = require('./routes/students');
 
 const app = express();
@@ -34,8 +38,11 @@ app.use(cors({
 // Middleware to read JSON data
 app.use(express.json());
 app.use(cookieParser());
+app.use('/api/admin', adminRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/companies', companyRoutes);
 app.use('/api/departments', departmentRoutes);
+app.use('/api/placement-drives', placementDriveRoutes);
 app.use('/api/students', studentRoutes);
 
 // Test API
@@ -54,12 +61,27 @@ app.get('/api/health', async (req, res) => {
             message: 'Database connection is healthy'
         });
     } catch (error) {
+        console.error('Database health check failed:', error.code || 'unknown database error');
         return res.status(503).json({
             success: false,
-            message: 'Database connection failed',
-            error: error.code || error.message
+            message: 'Service temporarily unavailable'
         });
     }
+});
+
+app.get('/runtime-config.js', (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    res.type('application/javascript').send(
+        `window.CAMPUS_API_BASE_URL = ${JSON.stringify(getPublicApiBaseUrl())};
+window.campusApiUrl = (path) => window.CAMPUS_API_BASE_URL + path;
+window.campusApiFetch = (path, options = {}) => fetch(window.campusApiUrl(path), {
+    ...options,
+    credentials: window.CAMPUS_API_BASE_URL
+        && new URL(window.CAMPUS_API_BASE_URL).origin !== window.location.origin
+        ? 'include'
+        : 'same-origin'
+});`
+    );
 });
 
 app.use(express.static(path.join(__dirname, '..', 'Frontend')));
@@ -67,10 +89,11 @@ app.use(express.static(path.join(__dirname, '..', 'Frontend')));
 async function startServer() {
     try {
         getAuthConfig();
+        getPublicApiBaseUrl();
         await testConnection();
         console.log('Database connection established');
 
-        app.listen(PORT, () => {
+        app.listen(PORT, '0.0.0.0', () => {
             console.log(`Server running on port ${PORT}`);
         });
     } catch (error) {

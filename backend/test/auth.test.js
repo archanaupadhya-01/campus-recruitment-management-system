@@ -11,6 +11,7 @@ process.env.APP_ORIGIN = 'http://localhost:3000';
 const { pool } = require('../config/db');
 const { getAuthConfig } = require('../config/auth');
 const authController = require('../controllers/authController');
+const authRoutes = require('../routes/auth');
 const {
     ACCESS_COOKIE,
     JWT_AUDIENCE,
@@ -89,6 +90,14 @@ async function invoke(handler, requestOptions = {}) {
         nextCalled = true;
     });
     return { req, res, nextCalled };
+}
+
+function routeFor(method, routePath) {
+    const layer = authRoutes.stack.find(
+        (entry) => entry.route?.path === routePath && entry.route.methods[method]
+    );
+    assert.ok(layer, `${method.toUpperCase()} ${routePath} route should be registered`);
+    return layer.route.stack.map((entry) => entry.handle);
 }
 
 async function withMockedPool(overrides, callback) {
@@ -193,7 +202,7 @@ test('requires matching signed CSRF cookie and request header', async () => {
     assert.equal(invalid.res.statusCode, 403);
 });
 
-test('rejects attempts to register non-student roles without database access', async () => {
+test('rejects attempts to register company or admin roles without database access', async () => {
     let databaseCalled = false;
 
     await withMockedPool({
@@ -202,18 +211,146 @@ test('rejects attempts to register non-student roles without database access', a
             throw new Error('Database should not be called');
         }
     }, async () => {
-        const { res } = await invoke(authController.registerStudent, {
+        for (const role of ['admin', 'company']) {
+            const { res } = await invoke(authController.registerStudent, {
+                body: {
+                    email: `${role}@example.com`,
+                    password: validPassword,
+                    first_name: 'Test',
+                    last_name: 'User',
+                    role
+                }
+            });
+
+            assert.equal(res.statusCode, 403);
+        }
+        assert.equal(databaseCalled, false);
+    });
+});
+
+test('protects company account provisioning with admin authorization and CSRF checks', async () => {
+    const handlers = routeFor('post', '/company-accounts');
+    assert.equal(handlers.length, 5);
+    assert.equal(handlers[0], requireTrustedOrigin);
+    assert.equal(handlers[1], requireCsrf);
+    assert.equal(handlers[2], requireAuth);
+    assert.equal(handlers[4], authController.createCompanyAccount);
+
+    const companyRequest = await invoke(handlers[3], {
+        auth: { id: '84', role: 'company' }
+    });
+    const adminRequest = await invoke(handlers[3], {
+        auth: { id: '1', role: 'admin' }
+    });
+
+    assert.equal(companyRequest.res.statusCode, 403);
+    assert.equal(adminRequest.res.statusCode, undefined);
+    assert.equal(adminRequest.nextCalled, true);
+});
+
+test('creates a hashed company account that can authenticate through the existing login handler', async () => {
+    const statements = [];
+    let createdUser;
+
+    await withMockedPool({
+        async execute(sql, params) {
+            statements.push({ sql, params });
+            if (sql.startsWith('INSERT INTO users')) {
+                createdUser = {
+                    id: '84',
+                    email: params[0],
+                    password_hash: params[1],
+                    role: params[2],
+                    is_active: 1
+                };
+                return [{ insertId: 84 }];
+            }
+            if (sql.startsWith('SELECT id, email, password_hash, role, is_active FROM users')) {
+                return [[createdUser], []];
+            }
+
+            assert.fail(`Unexpected SQL query: ${sql}`);
+        }
+    }, async () => {
+        const { res: createResponse } = await invoke(authController.createCompanyAccount, {
+            auth: { id: '1', role: 'admin' },
             body: {
-                email: 'admin@example.com',
-                password: validPassword,
-                first_name: 'Admin',
-                last_name: 'User',
-                role: 'admin'
+                email: '  Careers@Example.com ',
+                password: validPassword
             }
         });
 
-        assert.equal(res.statusCode, 403);
-        assert.equal(databaseCalled, false);
+        assert.equal(createResponse.statusCode, 201);
+        assert.deepEqual(createResponse.payload.data, {
+            id: '84',
+            email: 'careers@example.com',
+            role: 'company'
+        });
+        assert.equal(Object.hasOwn(createResponse.payload.data, 'password_hash'), false);
+        assert.equal(createdUser.role, 'company');
+        assert.notEqual(createdUser.password_hash, validPassword);
+        assert.equal(await bcrypt.compare(validPassword, createdUser.password_hash), true);
+        assert.deepEqual(statements[0], {
+            sql: 'INSERT INTO users (email, password_hash, role) VALUES (?, ?, ?)',
+            params: ['careers@example.com', createdUser.password_hash, 'company']
+        });
+
+        const { res: loginResponse } = await invoke(authController.login, {
+            body: { email: 'CAREERS@example.com', password: validPassword }
+        });
+        assert.equal(loginResponse.statusCode, 200);
+        assert.deepEqual(loginResponse.payload.data.user, {
+            id: '84',
+            email: 'careers@example.com',
+            role: 'company'
+        });
+    });
+});
+
+test('rejects invalid company account fields and client-supplied roles before database access', async () => {
+    let databaseCalled = false;
+
+    await withMockedPool({
+        execute: async () => {
+            databaseCalled = true;
+            throw new Error('Database should not be called');
+        }
+    }, async () => {
+        const invalidBodies = [
+            { email: 'not-an-email', password: validPassword },
+            { email: 'company@example.com', password: 'short' },
+            { email: 'company@example.com', password: validPassword, role: 'admin' },
+            { email: 'company@example.com', password: validPassword, role: 'company' },
+            { email: 'company@example.com', password: validPassword, first_name: 'Ignored' }
+        ];
+
+        for (const body of invalidBodies) {
+            const { res } = await invoke(authController.createCompanyAccount, { body });
+            assert.equal(res.statusCode, 400);
+        }
+    });
+
+    assert.equal(databaseCalled, false);
+});
+
+test('returns conflict when a company account email already exists', async () => {
+    await withMockedPool({
+        execute: async () => {
+            const error = new Error('Duplicate email');
+            error.code = 'ER_DUP_ENTRY';
+            throw error;
+        }
+    }, async () => {
+        const { res } = await invoke(authController.createCompanyAccount, {
+            auth: { id: '1', role: 'admin' },
+            body: {
+                email: 'existing@example.com',
+                password: validPassword
+            }
+        });
+
+        assert.equal(res.statusCode, 409);
+        assert.equal(res.payload.message, 'An account with this email already exists');
     });
 });
 
